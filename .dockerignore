@@ -1,0 +1,19 @@
+# Keep secrets and real data out of the image. On the server the build
+# context is a clean checkout of main, so none of these exist there anyway;
+# this matters for a local `docker build`.
+.git
+.venv
+.env
+.env.*
+cache/*
+!cache/trust_tiers.json
+!cache/fetch_strategy.json
+data/*
+!data/manual_sources.tsv
+logs
+outbox
+preview
+**/__pycache__
+.pytest_cache
+.claude
+.cursorignore
