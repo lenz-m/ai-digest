@@ -24,6 +24,36 @@ So, for any change made with Claude Code:
 - Until the cutover from the Pi, `deploy/bootstrap-pi.sh` is still how
   changes reach the Pi; after it, the Pi deploy files are retired.
 
+## Home server (from October 2026)
+
+The Pi is being replaced by the home server (`~/projects/homeserver`, its
+build step 6). Wherever this file says "the Pi", the server now plays that
+role; the architecture below is unchanged. On the server the pipeline runs
+as a one-off **container**:
+
+- `Dockerfile` (here) builds it. **The test suite runs inside the build**, so
+  a failing test means no new image and the old one stays in use.
+  `deploy/container-start.sh` is the entry point: no arguments = dry run,
+  `--apply` = the real run, `smtp-test` = one test email
+  (`deploy/smtp_test.py`), no API calls.
+- How it runs lives in the homeserver repo: `apps/ai-digest/compose.yaml`
+  and `system/ai-digest/` (Monday 06:00 timer, `ai-digest-run` wrapper,
+  Healthchecks alert).
+- Everything a run writes is under `/state` in the container
+  (`/srv/ai-digest/state` on the server, in its encrypted vault): sources
+  TSV, `cache/`, `outbox/`, `preview/`, and `logs/` (mounted at `/app/logs`).
+  The path overrides are `ENV` lines in the `Dockerfile`; the rest of the
+  container is read-only.
+- `.env` is mounted read-only at `/app/.env`, so python-dotenv stays the one
+  parser (same reasoning as Stage 5a's "not EnvironmentFile").
+- `cache/fetch_strategy.json` and `cache/trust_tiers.json` are copied into
+  `/state/cache/` on the first run only. After that the server's copies are
+  live; a later repo edit reaches the server only if its copy is deleted.
+- Alerts: `ai-digest-run` pings Healthchecks.io, including when a run exits
+  0 **without sending** (no new note in the outbox). That closes the blind
+  spot described under "Failure alerting" below. `deploy/notify-failure.py`
+  and the `.service`/`.timer` templates are Pi-only and retire with it.
+
 ## Architecture (decided, don't relitigate)
 
 - **Raspberry Pi** (always on) runs the actual pipeline: fetch → dedupe →
