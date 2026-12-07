@@ -82,6 +82,20 @@ produced and still drive the console digest — they are simply no longer
 *rendered* into the email or vault note; see the presentation-pass note in
 Stage 4a.)
 
+**Re-aimed 2026-12-07 (user feedback after ~3 months of digests):** the top
+section now covers AI's impact across the **whole economy**, not one
+industry. So `org_score` now rewards (a) AI's
+economic impact on any industry (sectors reshaped, jobs, business models,
+investment flows, broad regulation, independent adoption data) and (b)
+AI-industry strategic context; the how-to down-rank and vendor bar are
+unchanged. The section is now **"AI and the economy"** (meta line "economy
+relevance"). `so_what` is no longer an industry-specific implication (it read
+as generic and too narrow) — it is the biggest first-order real-world
+consequence, or empty rather than filler. Field names (`org_score`,
+`so_what`) are unchanged on purpose so `cache/last_run_scored.json` replays
+still load. Older notes below that say "business economics" describe the
+pre-December rubric.
+
 Selection order matters: top 5 by `org_score` are picked first and removed
 from the pool, *then* top 3 by `fluency_score` are picked from what's left.
 That removal order is what makes the fluency section actually protected — if fluency
@@ -1147,11 +1161,10 @@ them rather than the journal.
   have been made against an artificially impoverished pool. User's call at
   the time: **AI-industry macro is fine.** `org_score` rewards two kinds:
   (a) business economics
-  directly (highest), (b) AI-industry strategic context a business reader
-  should track (solid). Still down-ranks implementation/how-to hard.
-- **Future bolt-on (user idea, not started):** an "application to other
-  industries" angle — surfacing how AI shifts play out in verticals beyond
-  the core focus. Park until the core digest is shipping.
+  directly (highest), (b) AI-industry strategic context
+  (solid). Superseded 2026-12-07 by the economy-wide rubric. Still down-ranks implementation/how-to hard.
+- ~~**Future bolt-on:** an "application to other industries" angle.~~
+  Folded into the 2026-12-07 economy-wide rubric.
 - **Paywalled sources (in progress):** the business-economics content lives
   behind subscriptions the user pays for (WSJ, Economist, HBR, maybe
   Gartner).

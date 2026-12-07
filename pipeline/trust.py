@@ -9,7 +9,7 @@ independent analysis or journalism about the same topic. This is what the
 original design meant by "separate signal from vendor noise" at the source
 level -- the per-item vendor_marketing flag is the item-level complement.
 
-Tiers (most→least trusted for business-economics *strategy*):
+Tiers (most→least trusted for economy-wide *strategy*):
   - independent_analysis: independent analysts/researchers writing about
     market, economic, and strategic shifts (Stratechery, Exponential View,
     Benedict Evans, Marginal Revolution, Ben Thompson-style commentary).

@@ -25,17 +25,19 @@ from pipeline.llm_types import LLMRequest, LLMResult
 logger = logging.getLogger(__name__)
 
 FILTER_SYSTEM_PROMPT = """You are a fast relevance triage step for a weekly AI-news digest. \
-The reader is a business generalist tracking how AI is reshaping the economy, who is also building AI-practitioner fluency.
+The reader wants to understand how AI is reshaping business across the whole economy, \
+and is building AI-practitioner fluency.
 
 For each numbered candidate below (title + short excerpt only -- you do not have the \
 full article), decide whether it is even PLAUSIBLY relevant to either audience:
 
-1. "org" -- AI's impact on business-economics: automation of paid work, \
-workforce implications, pricing model disruption, buyer expectations, \
-competitor moves, credible enterprise AI adoption data (not vendor marketing).
+1. "org" -- AI's impact on business and the economy, in any industry: which sectors \
+are being reshaped, jobs and labor-market shifts, business-model and pricing \
+disruption, where investment is flowing, competitor and market moves, credible \
+adoption data (not vendor marketing).
 2. "fluency" -- AI-practitioner fluency: what practitioners actually debate, how the \
 technology really works or really fails, emerging AI-focused roles and skills. This \
-can have ZERO near-term relevance to business economics -- that's the point of this \
+can have ZERO near-term business relevance -- that's the point of this \
 category, don't filter it out for being "not business relevant."
 
 Be permissive, not precise. This is a cheap first pass meant to discard only the \
