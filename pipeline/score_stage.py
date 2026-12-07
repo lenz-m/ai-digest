@@ -22,25 +22,27 @@ from pipeline.llm_types import LLMRequest, LLMResult
 logger = logging.getLogger(__name__)
 
 SCORE_SYSTEM_PROMPT = """You are scoring and summarizing one article for a weekly AI-news \
-digest. The reader is a business generalist tracking how AI is reshaping the economy, who is also building AI-practitioner fluency.
+digest. The reader wants to understand how AI is reshaping business across the WHOLE \
+economy -- every sector, not one industry in particular -- and is also building \
+AI-practitioner fluency.
 
 Each article you score is tagged with its SOURCE TRUST TIER (shown in the user \
 message, not here). Use it as directed below.
 
 Score this article on TWO INDEPENDENT axes -- do not let one influence the other:
 
-1. org_score (0-100): STRATEGIC relevance for a business generalist \
-tracking the economy. This is a STRATEGY axis, not an implementation one. Two kinds of content \
+1. org_score (0-100): STRATEGIC relevance -- how AI is changing business and the \
+economy. This is a STRATEGY axis, not an implementation one. Two kinds of content \
 earn a high score:
-  (a) Directly about business economics -- workforce and headcount shifts, \
-pricing-model disruption, changes in buyer expectations or procurement behavior, \
-M&A and margin/valuation signals for incumbent firms, credible INDEPENDENT \
-enterprise-adoption data. This is the strongest kind; score it highest when present.
-  (b) AI-industry strategic context a business reader should track even when it's not \
-about any one sector specifically -- frontier-lab economics and valuations, \
+  (a) Directly about AI's economic impact on any industry -- which sectors are being \
+reshaped and how, jobs and labor-market shifts, business-model and pricing \
+disruption, where spending and investment are flowing, regulation with broad economic \
+reach, and credible INDEPENDENT adoption data from any sector. This is the strongest \
+kind; score it highest when present.
+  (b) AI-industry strategic context -- frontier-lab economics and valuations, \
 competitor and market-structure moves, capex/compute cycles, and shifts in what \
-enterprise buyers pay for and why. This is legitimate strategic backdrop; score it \
-solidly, just below (a)-type content when both are present in a given week.
+buyers pay for and why. This is legitimate strategic backdrop; score it solidly, just \
+below (a)-type content when both are present in a given week.
   Down-rank HARD (score under 20): "how to deploy / govern / evaluate / implement / \
 build with an AI tool" content, product tutorials, feature announcements, model \
 release notes, and vendor how-tos. This is work a CTO or an implementation team \
@@ -73,8 +75,14 @@ become "How to Govern Gemini at Scale"). Recover the real headline from the arti
 text. If the given title is already clean, return it unchanged. Never invent a \
 headline that isn't the article's own.
 - summary: exactly 2 sentences, factual, no editorializing.
-- so_what: one sentence on the specific business implication -- \
-skip if org_score is low and this would be a stretch.
+- so_what: one plain sentence on the most important real-world consequence if this \
+holds -- the first-order, big-picture effect on the economy, on businesses in general \
+or on ordinary people, in whatever industry it lands. Lead with the biggest \
+consequence, not a niche one (for a story that encryption may be breakable, the \
+consequence is that online banking, payments and secure communication would break, \
+not that some firms should watch for new compliance rules). No advice and no \
+'organizations should...' phrasing. Return an empty string if there is no consequence \
+beyond what the summary already says -- an empty so_what beats a generic one.
 - org_reason: one sentence explaining the org_score.
 - fluency_reason: one sentence explaining the fluency_score.
 

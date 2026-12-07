@@ -51,10 +51,10 @@ def _fmt_date(dt: datetime) -> str:
 # for the fluency section, where "For you" said nothing at all about the
 # technical-depth-over-news-coverage bar it is really ranking on.
 
-ORG_HEADER = "Business economics"
+ORG_HEADER = "AI and the economy"
 ORG_BLURB = (
-    "Shifts in how work gets staffed, priced and bought — plus the "
-    "AI-industry moves a business reader should be tracking."
+    "How AI is reshaping industries, jobs and markets across the economy — "
+    "plus the AI-industry moves behind it."
 )
 
 FLUENCY_HEADER = "Practitioner depth"
@@ -148,7 +148,7 @@ def _org_item_html(item) -> str:
     sowhat = f'<p class="sowhat"><b>So what:</b> {_ESC(item.so_what)}</p>' if item.so_what.strip() else ""
     return f"""  <div class="item">
     <p class="title"><a href="{_ESC(item.url)}">{_ESC(item.title)}</a>{badge}</p>
-    <p class="meta">{_ESC(item.source)} · org relevance {item.org_score}/100</p>
+    <p class="meta">{_ESC(item.source)} · economy relevance {item.org_score}/100</p>
     <p class="summary">{_ESC(item.summary)}</p>
     {sowhat}
   </div>"""
@@ -230,7 +230,7 @@ def _org_item_text(item) -> str:
     sowhat = f"\n  So what: {item.so_what}" if item.so_what.strip() else ""
     return (
         f"* {item.title}{flag}\n"
-        f"  {item.source} · org relevance {item.org_score}/100\n"
+        f"  {item.source} · economy relevance {item.org_score}/100\n"
         f"  {item.url}\n"
         f"  {item.summary}{sowhat}\n"
     )
@@ -305,7 +305,7 @@ def _md_org_item(item) -> str:
     sowhat = f"\n**So what:** {item.so_what}" if item.so_what.strip() else ""
     return (
         f"### [{item.title}]({item.url}){flag}\n"
-        f"*{item.source} · org relevance {item.org_score}/100*\n\n"
+        f"*{item.source} · economy relevance {item.org_score}/100*\n\n"
         f"{item.summary}{sowhat}\n"
     )
 
